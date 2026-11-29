@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ department.name }}{% endblock %}
+
+{% block content %}
+<article class="card">
+    <h1>{{ department.name }}</h1>
+    <p class="muted">Завідувач кафедри: {{ department.head }}</p>
+    <h2>Випускова кафедра для спеціальностей</h2>
+    <ul>
+        {% for program in department.programs.all %}
+        <li><a href="{% url 'program_detail' program.id %}">{{ program.name }}</a> ({{ program.code }})</li>
+        {% empty %}
+        <li>немає</li>
+        {% endfor %}
+    </ul>
+</article>
+
+<section class="card">
+    <h2>Викладачі</h2>
+    <table class="table">
+        <tr><th>Імʼя</th><th>Посада</th><th>Науковий ступінь</th></tr>
+        {% for teacher in department.teachers.all %}
+        <tr><td>{{ teacher.name }}</td><td>{{ teacher.position }}</td><td>{{ teacher.degree }}</td></tr>
+        {% empty %}
+        <tr><td colspan="3">Викладачів поки немає.</td></tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

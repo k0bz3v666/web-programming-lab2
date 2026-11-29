@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% if page %}
+<section class="hero">
+    <h1>{{ page.title }}</h1>
+    <p>Біологія · Екологія · Хімія · Фізика</p>
+</section>
+
+<section class="card">
+    <h2>Про факультет</h2>
+    {{ page.about|linebreaks }}
+</section>
+
+<section class="grid">
+    <a class="card link-card" href="{% url 'program_list' %}">
+        <h3>Спеціальності</h3>
+        <p>Бакалаврські та магістерські програми факультету</p>
+    </a>
+    <a class="card link-card" href="{% url 'department_list' %}">
+        <h3>Кафедри</h3>
+        <p>Кафедри та викладачі</p>
+    </a>
+    <a class="card link-card" href="{% url 'exchange_list' %}">
+        <h3>Академічний обмін</h3>
+        <p>Семестр в університетах-партнерах</p>
+    </a>
+</section>
+
+<section class="card">
+    <h2>Контакти</h2>
+    <p><b>Адреса:</b> {{ page.address }}</p>
+    <p><b>Телефон:</b> {{ page.phone }}</p>
+    <p><b>Email:</b> <a href="mailto:{{ page.email }}">{{ page.email }}</a></p>
+</section>
+{% else %}
+<section class="card">
+    <h1>Факультет природничих наук</h1>
+    <p>Додайте текст головної сторінки в адмінці.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Академічний обмін{% endblock %}
+
+{% block content %}
+<h1>Програми академічного обміну</h1>
+
+<p class="filter">
+    Країна:
+    <a href="{% url 'exchange_list' %}" {% if not country %}class="active"{% endif %}>усі</a>
+    {% for item in countries %}
+    {% if item %}
+    <a href="?country={{ item|urlencode }}" {% if item == country %}class="active"{% endif %}>{{ item }}</a>
+    {% endif %}
+    {% endfor %}
+</p>
+
+{% for program in programs %}
+<article class="card">
+    <h2>{{ program.university }}{% if program.country %}, {{ program.country }}{% endif %}</h2>
+    {% if program.is_open %}
+    <p class="tag status-open">Прийом триває</p>
+    {% else %}
+    <p class="tag status-closed">Прийом завершено</p>
+    {% endif %}
+    <p>{{ program.description }}</p>
+    <p class="muted">Мови навчання: {{ program.languages }} · Місць: {{ program.places }} · Дедлайн: {{ program.deadline|date:"d.m.Y" }}</p>
+</article>
+{% empty %}
+<p>Програм поки немає.</p>
+{% endfor %}
+{% endblock %}
