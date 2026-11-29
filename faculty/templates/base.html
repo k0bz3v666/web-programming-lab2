@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Факультет природничих наук НаУКМА{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'faculty/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a class="logo" href="{% url 'home' %}">ФПрН <span>НаУКМА</span></a>
+            <nav class="nav">
+                <a href="{% url 'home' %}">Головна</a>
+                <a href="{% url 'department_list' %}">Кафедри</a>
+                <a href="{% url 'program_list' %}">Спеціальності</a>
+                <a href="{% url 'exchange_list' %}">Обмін</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+        <div class="container">© Факультет природничих наук, Національний університет «Києво-Могилянська академія»</div>
+    </footer>
+</body>
+</html>
